@@ -1,19 +1,28 @@
-# Blockchain Technologies 1 — Assignment 1
+# Assignment 1 — Blockchain Prototype
 
-Learning project only. This code is simplified and has not been audited. Never use it for real data or real money.
-Machine-generated files: none.
+Console blockchain implementation in Python with SHA-256 hashing, Merkle trees and inclusion proofs, Proof-of-Work (PoW) mining, chain verification, and persistent JSON storage (`chain.json`).
 
-## Structure
-- `src/hash.py`: Hand-written SHA-256 implementation.
-- `src/merkle.py`: Merkle tree builder, root calculator, and Merkle proofs.
-- `src/blockchain.py`: Block headers, genesis block, and shared JSON file persistence.
-- `src/mining.py`: Proof of Work mining (`00` prefix).
-- `src/verification.py`: Full blockchain verification from genesis.
-- `src/main.py`: Multi-window console client reloading the shared JSON file before every command.
-- `tests/test_hash.py`: Unit tests for SHA-256, Merkle tree, mining, and tamper detection.
-- `report/draft.md`: Draft report notes.
+## Author & Submission Info
+- **Author:** Kairov Zhangir
+- **Branch:** `assignment-1`
+- **Persistence file:** `chain.json`
+- **AI & Draft notes:** `PROMPTS.md`, `DRAFT.md` (if kept in the repository)
 
-## Run
-```bash
-python3 tests/test_hash.py
-python3 -m src.main --miner Miner1 --file chain.json
+## Features
+- SHA-256 hashing and block header/body integrity checks
+- Merkle tree construction and inclusion proof verification (`Proof valid: True`, step count)
+- Proof-of-Work mining with configurable difficulty / `nonce`
+- Chain verification (`Verify`) detecting tampered records (e.g., `Block 1: wrong Merkle root`)
+- Multi-window CLI execution against a shared `chain.json` file
+
+## Project Structure
+- `src/` (or root modules): hashing, Merkle tree/proofs, block/chain validation, and CLI entry point
+- `chain.json`: persisted blockchain state (keep valid on final commit; revert manual tamper edits after testing)
+- `PROMPTS.md`: log of AI prompts and manual verification notes (optional if no AI was used)
+- `DRAFT.md`: working report notes before exporting the final PDF (optional)
+
+## How to Run
+1. Open a terminal in the project directory.
+2. Start the CLI client:
+   ```bash
+   python main.py
