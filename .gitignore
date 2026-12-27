@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+wallet_private.json
+*_wallet.json
+demo_chain.json
+test_*.json
